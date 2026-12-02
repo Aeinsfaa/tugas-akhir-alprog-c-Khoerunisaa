@@ -9,7 +9,7 @@ Mahasiswa kos sering kesulitan menjaga uang bulanan tetap cukup hingga akhir bul
 ## 3. Bukti Empathize
 Dilakukan wawancara singkat dengan satu teman kelas (anonim, mahasiswa kos) dan refleksi pengalaman pribadi penulis, dengan hasil sebagai berikut:
 
-- **Uang habis tanggal berapa:** Teman kelas menyebut rata-rata sekitar tanggal 25-28, tergantung frekuensi pengeluaran bulan itu. Penulis biasanya kehabisan di akhir pekan ketiga.
+- **Uang bulanannya habis tanggal berapa:** Teman kelas menyebut rata-rata sekitar tanggal 25-28, tergantung frekuensi pengeluaran bulan itu. Penulis biasanya kehabisan di akhir pekan ketiga.
 - **Pengeluaran yang paling bocor:** Teman kelas menyebut jajan dan sesekali kebutuhan perkuliahan. Penulis menyebut jajan, makan, dan kebutuhan perkuliahan.
 - **Cara mencatat saat ini:** Keduanya mencatat di catatan HP. Penulis mengaku tidak konsisten karena lupa dan kadang malas.
 - **Fitur yang dibutuhkan:** Teman kelas ingin ada keterangan uang masuk, pengeluaran per hari, dan keterangan penggunaan uang yang keluar. Penulis ingin pembagian uang otomatis ke tiap pos di luar kebutuhan tetap seperti uang kos, evaluasi di akhir bulan apakah pembagiannya sudah sesuai, catatan pengeluaran dan pemasukan, serta peringatan ketika pengeluaran harian/mingguan sudah berlebihan.
