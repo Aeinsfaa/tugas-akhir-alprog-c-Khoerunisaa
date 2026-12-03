@@ -24,7 +24,7 @@ KosPocket adalah program terminal berbahasa C untuk *auto-budgeting*. Pengguna m
 - Persentase pembagian tetap (tidak bisa diubah pengguna), kecuali otomatis saat Mode Hemat.
 - Tidak ada fitur edit/hapus transaksi.
 - Hanya mensimulasikan satu bulan, tanpa riwayat transaksi, pemasukan harian, rekap per pekan, atau evaluasi bulanan.
-- Pencarian hanya berdasarkan kode kantong (peka huruf besar/kecil).
+- Pencarian hanya berdasarkan kode kantong.
 
 ## 6. Rencana Data, Sorting, dan Searching
 - **Data:** Dua *array of struct*: `Kantong` (kapasitas 20; atribut kode, nama, alokasi, terpakai, sisa) dan `Transaksi` (kapasitas 50; atribut nomor, kode kantong, keterangan, nominal). Data contoh: 4 kantong otomatis dan 5 transaksi contoh agar rekap, sorting, dan searching bisa langsung didemonstrasikan.
