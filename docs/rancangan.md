@@ -2,7 +2,7 @@
 
 ## 1. Flowchart
 
-![Flowchart alur utama KosPocket](flowchart-utama.png)
+[Flowchart](../image/flowchart-utama.png)
 
 ## 2. Rancangan Struct dan Data
 
