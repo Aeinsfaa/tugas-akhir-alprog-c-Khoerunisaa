@@ -1,41 +1,6 @@
 # Rancangan Program: KosPocket
 
-## 1. Rancangan Struct dan Data
-Program menyimpan daftar kantong anggaran di memori menggunakan *array of struct* berkapasitas maksimum `MAKS = 20` (`struct Kantong data[MAKS]`) dan variabel pencacah `jumlah` (awalnya `0`).
-
-```c
-#define MAKS 20
-
-struct Kantong {
-    char kode[6];     /* Kode singkat kantong, maks 5 karakter (contoh: KOS, MKN) */
-    char nama[30];    /* Nama lengkap kantong anggaran */
-    long alokasi;     /* Nominal dana yang dialokasikan ke kantong */
-    long terpakai;    /* Nominal dana yang sudah digunakan */
-    long sisa;        /* Sisa dana kantong (alokasi - terpakai) */
-};
-
-```
-
-* `data[MAKS]`: *array* penyimpan data kantong selama program berjalan.
-* `jumlah`: menyimpan jumlah kantong aktif yang tersimpan di *array* `data`.
-
-## 2. Daftar Fungsi
-
-* `tampilMenu()`: menampilkan pilihan menu utama (`0`–`7`) ke terminal.
-* `bacaAngka(pesan, min, max)`: membaca input `long` dengan perulangan validasi tipe angka dan batas rentang `[min, max]`.
-* `setKantong(i, kode, nama, alokasi, terpakai)`: mengisi data kantong ke indeks `i` dan menghitung `sisa = alokasi - terpakai`.
-* `isiDataContoh()`: mengisi 5 data contoh awal (`KOS`, `MKN`, `TAB`, `KUL`, `HIB`) dan mengatur `jumlah = 5`.
-* `statusKantong(k)`: menentukan status kantong (`0` = *Habis* jika `sisa == 0`; `1` = *Menipis* jika `sisa * 100 < alokasi * 20`; `2` = *Aman* selainnya).
-* `tampilRekap()`: menampilkan tabel daftar kantong, status masing-masing, serta total alokasi dan total terpakai.
-* `selectionSort()`: mengurutkan *array* `data` berdasarkan `sisa` dari terbesar ke terkecil menggunakan *selection sort*.
-* `cariIndex(kunci)`: mencari indeks kantong berdasarkan kecocokan `kode` (`strcmp == 0`) menggunakan *linear search*; mengembalikan `-1` jika tidak ditemukan.
-* `cariKantong()`: menerima input kode kantong dan menampilkan rincian data kantong jika ditemukan.
-* `tambahKantong()`: *placeholder* kosong pada versi non-final (`TODO` untuk tahap implementasi berikutnya).
-* `alokasiOtomatis()` *(versi awal)*: membaca pemasukan dan pengeluaran tetap, menghitung `sisaBersih`, lalu membagi ke 5 kantong (`KOS`, `MKN`, `TAB`, `KUL`, `HIB`) dengan satu skema pembagian awal (belum ada *Mode Hemat*).
-* `catatPengeluaran()` *(versi awal)*: mencari kantong berdasarkan kode, memeriksa agar nominal pengeluaran tidak melebihi `sisa`, lalu memperbarui `terpakai` dan `sisa` (belum ada peringatan *Menipis/Habis*).
-* `main()`: menginisialisasi data contoh lalu menjalankan perulangan menu utama (`do-while` + `switch`) hingga pengguna memilih `0`.
-
-## 3. Pseudocode Algoritma Utama
+## 1. Pseudocode Algoritma Utama
 
 ```text
 MULAI main
@@ -124,6 +89,40 @@ MULAI cariIndex(kunci)
 SELESAI
 
 ```
+## 2. Rancangan Struct dan Data
+Program menyimpan daftar kantong anggaran di memori menggunakan *array of struct* berkapasitas maksimum `MAKS = 20` (`struct Kantong data[MAKS]`) dan variabel pencacah `jumlah` (awalnya `0`).
+
+```c
+#define MAKS 20
+
+struct Kantong {
+    char kode[6];     /* Kode singkat kantong, maks 5 karakter (contoh: KOS, MKN) */
+    char nama[30];    /* Nama lengkap kantong anggaran */
+    long alokasi;     /* Nominal dana yang dialokasikan ke kantong */
+    long terpakai;    /* Nominal dana yang sudah digunakan */
+    long sisa;        /* Sisa dana kantong (alokasi - terpakai) */
+};
+
+```
+
+* `data[MAKS]`: *array* penyimpan data kantong selama program berjalan.
+* `jumlah`: menyimpan jumlah kantong aktif yang tersimpan di *array* `data`.
+
+## 3. Daftar Fungsi
+
+* `tampilMenu()`: menampilkan pilihan menu utama (`0`–`7`) ke terminal.
+* `bacaAngka(pesan, min, max)`: membaca input `long` dengan perulangan validasi tipe angka dan batas rentang `[min, max]`.
+* `setKantong(i, kode, nama, alokasi, terpakai)`: mengisi data kantong ke indeks `i` dan menghitung `sisa = alokasi - terpakai`.
+* `isiDataContoh()`: mengisi 5 data contoh awal (`KOS`, `MKN`, `TAB`, `KUL`, `HIB`) dan mengatur `jumlah = 5`.
+* `statusKantong(k)`: menentukan status kantong (`0` = *Habis* jika `sisa == 0`; `1` = *Menipis* jika `sisa * 100 < alokasi * 20`; `2` = *Aman* selainnya).
+* `tampilRekap()`: menampilkan tabel daftar kantong, status masing-masing, serta total alokasi dan total terpakai.
+* `selectionSort()`: mengurutkan *array* `data` berdasarkan `sisa` dari terbesar ke terkecil menggunakan *selection sort*.
+* `cariIndex(kunci)`: mencari indeks kantong berdasarkan kecocokan `kode` (`strcmp == 0`) menggunakan *linear search*; mengembalikan `-1` jika tidak ditemukan.
+* `cariKantong()`: menerima input kode kantong dan menampilkan rincian data kantong jika ditemukan.
+* `tambahKantong()`: *placeholder* kosong pada versi non-final (`TODO` untuk tahap implementasi berikutnya).
+* `alokasiOtomatis()` *(versi awal)*: membaca pemasukan dan pengeluaran tetap, menghitung `sisaBersih`, lalu membagi ke 5 kantong (`KOS`, `MKN`, `TAB`, `KUL`, `HIB`) dengan satu skema pembagian awal (belum ada *Mode Hemat*).
+* `catatPengeluaran()` *(versi awal)*: mencari kantong berdasarkan kode, memeriksa agar nominal pengeluaran tidak melebihi `sisa`, lalu memperbarui `terpakai` dan `sisa` (belum ada peringatan *Menipis/Habis*).
+* `main()`: menginisialisasi data contoh lalu menjalankan perulangan menu utama (`do-while` + `switch`) hingga pengguna memilih `0`.
 
 ## 4. Kode Non-Final yang Bisa Dijalankan (Progres Tahap 2)
 

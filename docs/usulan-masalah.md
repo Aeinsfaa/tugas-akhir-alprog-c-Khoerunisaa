@@ -18,12 +18,13 @@ Dilakukan wawancara singkat dengan satu teman kelas (anonim, mahasiswa kos) dan 
 KosPocket adalah program terminal berbahasa C untuk *auto-budgeting*. Pengguna memasukkan total pemasukan dan pos wajib (misalnya bayar kos), lalu program menghitung sisa uang dan membaginya ke empat kantong: Makan & Harian (beserta batas aman per hari), Tabungan & Dana Darurat, Kebutuhan Kuliah, dan Hiburan. Jika sisa dana tipis, program beralih ke *Mode Hemat*. Pengguna juga dapat mencatat transaksi pengeluaran, dan program menghasilkan rekap berisi persentase, total terpakai, serta status tiap kantong (*Aman*, *Menipis*, *Habis*).
 
 ## 5. Batasan
-- Berjalan di terminal tanpa antarmuka grafis.
-- Data hanya tersimpan di memori selama program berjalan (tidak ada penyimpanan ke file).
-- Hanya mensimulasikan satu bulan; tidak mendukung riwayat beberapa bulan.
+- Berjalan di terminal tanpa antarmuka grafis, data hanya di memori (tanpa penyimpanan file).
+- Alokasi ulang menimpa seluruh kantong, termasuk kantong tambahan dan pengeluaran yang sudah dicatat.
+- Kantong tambahan dibuat dengan memindahkan dana dari kantong yang ada, bukan otomatis di set dari sistem lagi.
 - Persentase pembagian tetap (tidak bisa diubah pengguna), kecuali otomatis saat Mode Hemat.
 - Tidak ada fitur edit/hapus transaksi.
-- Pemasukan hanya diinput sekali di awal; tidak mencatat pemasukan harian.
+- Hanya mensimulasikan satu bulan, tanpa riwayat transaksi, pemasukan harian, rekap per pekan, atau evaluasi bulanan.
+- Pencarian hanya berdasarkan kode kantong (peka huruf besar/kecil).
 
 ## 6. Rencana Data, Sorting, dan Searching
 - **Data:** Dua *array of struct*: `Kantong` (kapasitas 20; atribut kode, nama, alokasi, terpakai, sisa) dan `Transaksi` (kapasitas 50; atribut nomor, kode kantong, keterangan, nominal). Data contoh: 4 kantong otomatis dan 5 transaksi contoh agar rekap, sorting, dan searching bisa langsung didemonstrasikan.
