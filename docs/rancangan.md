@@ -2,7 +2,7 @@
 
 ## 1. Flowchart
 
-[Flowchart](../image/flowchart-utama.png)
+[Flowchart](./image/image.png)
 
 ## 2. Rancangan Struct dan Data
 
