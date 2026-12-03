@@ -1,139 +1,67 @@
 # Rancangan Program: KosPocket
 
-## 1. Pseudocode Algoritma Utama
+## 1. Flowchart
 
-```text
-MULAI main
-  PANGGIL isiDataContoh()
-  ULANGI (do-while):
-    PANGGIL tampilMenu()
-    pilihan <- bacaAngka("Pilih", 0, 7)
-    PILIH pilihan:
-      KASUS 1: PANGGIL catatPengeluaran()
-      KASUS 2: PANGGIL tampilRekap()
-      KASUS 3: PANGGIL selectionSort(); PANGGIL tampilRekap()
-      KASUS 4: PANGGIL cariKantong()
-      KASUS 5: PANGGIL tambahKantong()
-      KASUS 6: PANGGIL alokasiOtomatis()
-      KASUS 7: jumlah <- 0; TAMPILKAN "Data dikosongkan."
-    AKHIR PILIH
-  SELAMA pilihan != 0
-  TAMPILKAN "Terima kasih!"
-SELESAI
+![Flowchart alur utama KosPocket](flowchart-utama.png)
 
-MULAI alokasiOtomatis
-  pemasukan <- bacaAngka("Total pemasukan", 1, 1000000000)
-  biayaKos <- bacaAngka("Pengeluaran tetap", 0, pemasukan)
-  sisaBersih <- pemasukan - biayaKos
-
-  makan <- sisaBersih * 50 / 100
-  tabungan <- sisaBersih * 20 / 100
-  kuliah <- sisaBersih * 15 / 100
-  hiburan <- sisaBersih - makan - tabungan - kuliah
-
-  SET indeks 0..4 untuk KOS, MKN, TAB, KUL, HIB
-  jumlah <- 5
-  TAMPILKAN "Alokasi selesai. Sisa bersih: " + sisaBersih
-SELESAI
-
-MULAI catatPengeluaran
-  JIKA jumlah == 0 MAKA
-    TAMPILKAN "Belum ada kantong."
-    KEMBALI
-  AKHIR JIKA
-
-  BACA kode
-  idx <- cariIndex(kode)
-  JIKA idx == -1 MAKA
-    TAMPILKAN "Kantong tidak ditemukan."
-    KEMBALI
-  AKHIR JIKA
-
-  nominal <- bacaAngka("Nominal pengeluaran", 1, 1000000000)
-  JIKA nominal > data[idx].sisa MAKA
-    TAMPILKAN "Pengeluaran melebihi sisa kantong."
-    KEMBALI
-  AKHIR JIKA
-
-  data[idx].terpakai <- data[idx].terpakai + nominal
-  data[idx].sisa <- data[idx].sisa - nominal
-  TAMPILKAN "Pengeluaran dicatat. Sisa kantong: " + data[idx].sisa
-SELESAI
-
-MULAI selectionSort
-  JIKA jumlah == 0 MAKA
-    TAMPILKAN "Belum ada data."
-    KEMBALI
-  AKHIR JIKA
-
-  UNTUK i <- 0 SAMPAI jumlah - 2 DO
-    maks <- i
-    UNTUK j <- i + 1 SAMPAI jumlah - 1 DO
-      JIKA data[j].sisa > data[maks].sisa MAKA
-        maks <- j
-      AKHIR JIKA
-    AKHIR UNTUK
-    JIKA maks != i MAKA
-      tukar data[i] dengan data[maks]
-    AKHIR JIKA
-  AKHIR UNTUK
-SELESAI
-
-MULAI cariIndex(kunci)
-  UNTUK i <- 0 SAMPAI jumlah - 1 DO
-    JIKA strcmp(data[i].kode, kunci) == 0 MAKA
-      KEMBALIKAN i
-    AKHIR JIKA
-  AKHIR UNTUK
-  KEMBALIKAN -1
-SELESAI
-
-```
 ## 2. Rancangan Struct dan Data
-Program menyimpan daftar kantong anggaran di memori menggunakan *array of struct* berkapasitas maksimum `MAKS = 20` (`struct Kantong data[MAKS]`) dan variabel pencacah `jumlah` (awalnya `0`).
+
+Entitas utama masalah ini adalah **kantong dana**, yaitu wadah uang yang punya jatah (alokasi), pemakaian (terpakai), dan sisa. Data disimpan dalam *array of struct* berkapasitas `MAKS = 20` dengan pencacah `jumlah` (awalnya 0).
 
 ```c
 #define MAKS 20
+#define BATAS_HEMAT 600000     /* sisa bersih di bawah ini = Mode Hemat */
+#define MAKS_UANG 30000000L    /* batas input uang */
 
 struct Kantong {
-    char kode[6];     /* Kode singkat kantong, maks 5 karakter (contoh: KOS, MKN) */
-    char nama[30];    /* Nama lengkap kantong anggaran */
-    long alokasi;     /* Nominal dana yang dialokasikan ke kantong */
-    long terpakai;    /* Nominal dana yang sudah digunakan */
-    long sisa;        /* Sisa dana kantong (alokasi - terpakai) */
+    char kode[6];     /* kode singkat, maks 5 karakter (contoh: KOS, MKN) */
+    char nama[30];    /* nama kantong */
+    long alokasi;     /* dana yang dialokasikan */
+    long terpakai;    /* dana yang sudah dipakai */
+    long sisa;        /* alokasi - terpakai */
 };
+
+struct Kantong data[MAKS];
+int jumlah = 0;
 
 ```
 
-* `data[MAKS]`: *array* penyimpan data kantong selama program berjalan.
-* `jumlah`: menyimpan jumlah kantong aktif yang tersimpan di *array* `data`.
+**Aturan status kantong:** Lunas (kode KOS), Tidak aktif (alokasi 0), Habis (sisa 0), Menipis (sisa kurang dari 20% alokasi), selain itu Aman.
+
+**Aturan pembagian dana** (sisa bersih = pemasukan - pengeluaran tetap):
+
+| Mode | Syarat | Makan | Tabungan | Kuliah | Hiburan |
+| --- | --- | --- | --- | --- | --- |
+| Normal | sisa bersih >= 600.000 | 50% | 20% | 15% | 15% |
+| Hemat | sisa bersih < 600.000 | 65% | 20% | 15% | 0% |
 
 ## 3. Daftar Fungsi
 
-* `tampilMenu()`: menampilkan pilihan menu utama (`0`–`7`) ke terminal.
-* `bacaAngka(pesan, min, max)`: membaca input `long` dengan perulangan validasi tipe angka dan batas rentang `[min, max]`.
-* `setKantong(i, kode, nama, alokasi, terpakai)`: mengisi data kantong ke indeks `i` dan menghitung `sisa = alokasi - terpakai`.
-* `isiDataContoh()`: mengisi 5 data contoh awal (`KOS`, `MKN`, `TAB`, `KUL`, `HIB`) dan mengatur `jumlah = 5`.
-* `statusKantong(k)`: menentukan status kantong (`0` = *Habis* jika `sisa == 0`; `1` = *Menipis* jika `sisa * 100 < alokasi * 20`; `2` = *Aman* selainnya).
-* `tampilRekap()`: menampilkan tabel daftar kantong, status masing-masing, serta total alokasi dan total terpakai.
-* `selectionSort()`: mengurutkan *array* `data` berdasarkan `sisa` dari terbesar ke terkecil menggunakan *selection sort*.
-* `cariIndex(kunci)`: mencari indeks kantong berdasarkan kecocokan `kode` (`strcmp == 0`) menggunakan *linear search*; mengembalikan `-1` jika tidak ditemukan.
-* `cariKantong()`: menerima input kode kantong dan menampilkan rincian data kantong jika ditemukan.
-* `tambahKantong()`: *placeholder* kosong pada versi non-final (`TODO` untuk tahap implementasi berikutnya).
-* `alokasiOtomatis()` *(versi awal)*: membaca pemasukan dan pengeluaran tetap, menghitung `sisaBersih`, lalu membagi ke 5 kantong (`KOS`, `MKN`, `TAB`, `KUL`, `HIB`) dengan satu skema pembagian awal (belum ada *Mode Hemat*).
-* `catatPengeluaran()` *(versi awal)*: mencari kantong berdasarkan kode, memeriksa agar nominal pengeluaran tidak melebihi `sisa`, lalu memperbarui `terpakai` dan `sisa` (belum ada peringatan *Menipis/Habis*).
-* `main()`: menginisialisasi data contoh lalu menjalankan perulangan menu utama (`do-while` + `switch`) hingga pengguna memilih `0`.
+| Fungsi | Tanggung jawab |
+| --- | --- |
+| `tampilMenu()` | Menampilkan menu utama (0-7) |
+| `buangSisaBaris()` | Membuang sisa karakter di baris input agar input berikutnya tidak kacau |
+| `bacaAngka(pesan, min, max)` | Membaca angka; menolak huruf dan nilai di luar rentang, mengulang sampai valid; mengembalikan -1 jika input habis |
+| `setKantong(i, kode, nama, alokasi, terpakai)` | Mengisi kantong di indeks i dan menghitung sisa |
+| `statusKantong(k)` | Menentukan status kantong (Habis, Menipis, Aman, Tidak aktif, Lunas) |
+| `tampilRekap()` | Menampilkan tabel kantong, status, total alokasi, dan total terpakai |
+| `selectionSort()` | Mengurutkan `data[]` berdasarkan sisa, terbesar ke terkecil |
+| `cariIndex(kunci)` | Linear Search berdasarkan kode; mengembalikan indeks atau -1 |
+| `cariKantong()` | Meminta kode, memanggil `cariIndex`, menampilkan detail kantong |
+| `tambahKantong()` | Membuat kantong baru dengan memindahkan dana dari kantong sumber; menolak jika kapasitas penuh, kode kembar, atau sumber tidak punya sisa |
+| `alokasiOtomatis()` | Membaca pemasukan dan pengeluaran tetap, memilih mode Normal/Hemat, membagi dana ke 5 kantong, menampilkan batas aman makan per hari |
+| `catatPengeluaran()` | Mengurangi saldo kantong, menolak nominal melebihi sisa, menampilkan peringatan Menipis/Habis |
+| `main()` | Setup awal, lalu menu berulang (`do-while` + `switch`) sampai pilihan 0 |
 
-## 4. Kode Non-Final yang Bisa Dijalankan (Progres Tahap 2)
+## 4. Kode Non-Final yang Bisa Dijalankan
 
 ```c
-/* VERSI NON-FINAL (progres tahap 2)
-   Belum ada: tambahKantong, Mode Hemat, peringatan, batas aman makan harian.
-   Program dimulai dengan 5 data contoh. */
 #include <stdio.h>
 #include <string.h>
 
 #define MAKS 20
+#define BATAS_HEMAT 600000
+#define MAKS_UANG 30000000L   /* batas input uang, supaya hitungan tidak meluap */
 
 struct Kantong {
     char kode[6];
@@ -145,6 +73,8 @@ struct Kantong {
 
 struct Kantong data[MAKS];
 int jumlah = 0;
+
+/* ---------- FUNGSI ---------- */
 
 void tampilMenu() {
     printf("\n=== KOSPOCKET ===\n");
@@ -158,22 +88,34 @@ void tampilMenu() {
     printf("0. Keluar\n");
 }
 
+/* Membuang sisa karakter di baris input */
+void buangSisaBaris() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
+/* Membaca angka, mengulang sampai valid dan masuk rentang.
+   Mengembalikan -1 jika input sudah habis. */
 long bacaAngka(char pesan[], long min, long max) {
     long angka;
-    int c;
     while (1) {
         printf("%s (%ld-%ld): ", pesan, min, max);
         if (scanf("%ld", &angka) != 1) {
-            while ((c = getchar()) != '\n' && c != EOF);
+            if (feof(stdin)) return -1;
+            buangSisaBaris();
             printf("Harus angka!\n");
-        } else if (angka < min || angka > max) {
-            printf("Di luar rentang!\n");
         } else {
-            return angka;
+            buangSisaBaris();
+            if (angka < min || angka > max) {
+                printf("Di luar rentang!\n");
+            } else {
+                return angka;
+            }
         }
     }
 }
 
+/* Mengisi satu kantong di posisi i */
 void setKantong(int i, char kode[], char nama[], long alokasi, long terpakai) {
     strcpy(data[i].kode, kode);
     strcpy(data[i].nama, nama);
@@ -182,24 +124,17 @@ void setKantong(int i, char kode[], char nama[], long alokasi, long terpakai) {
     data[i].sisa = alokasi - terpakai;
 }
 
-void isiDataContoh() {
-    setKantong(0, "KOS", "Bayar Kos",       750000, 750000);
-    setKantong(1, "MKN", "Makan & Harian",  575000, 300000);
-    setKantong(2, "TAB", "Tabungan",        230000, 0);
-    setKantong(3, "KUL", "Kuliah & Tugas",  172500, 160000);
-    setKantong(4, "HIB", "Hiburan",         172500, 50000);
-    jumlah = 5;
-}
-
-/* 0 = Habis, 1 = Menipis, 2 = Aman */
+/* 0 = Habis, 1 = Menipis, 2 = Aman, 3 = Tidak aktif, 4 = Lunas */
 int statusKantong(struct Kantong k) {
+    if (strcmp(k.kode, "KOS") == 0) return 4;
+    if (k.alokasi == 0) return 3;
     if (k.sisa == 0) return 0;
-    if (k.sisa * 100 < k.alokasi * 20) return 1;
+    if (k.sisa * 5 < k.alokasi) return 1;   /* sisa < 20% alokasi */
     return 2;
 }
 
 void tampilRekap() {
-    int i;
+    int i, s;
     long totalAlokasi = 0, totalTerpakai = 0;
 
     if (jumlah == 0) {
@@ -209,19 +144,22 @@ void tampilRekap() {
     printf("\n%-3s %-6s %-16s %-10s %-10s %-10s %s\n",
            "No", "Kode", "Nama", "Alokasi", "Terpakai", "Sisa", "Status");
     for (i = 0; i < jumlah; i++) {
-        int s = statusKantong(data[i]);
+        s = statusKantong(data[i]);
         printf("%-3d %-6s %-16s %-10ld %-10ld %-10ld ",
                i + 1, data[i].kode, data[i].nama,
                data[i].alokasi, data[i].terpakai, data[i].sisa);
         if (s == 0) printf("Habis\n");
         else if (s == 1) printf("Menipis\n");
-        else printf("Aman\n");
+        else if (s == 2) printf("Aman\n");
+        else if (s == 3) printf("Tidak aktif\n");
+        else printf("Lunas\n");
         totalAlokasi += data[i].alokasi;
         totalTerpakai += data[i].terpakai;
     }
     printf("Total alokasi: %ld | Total terpakai: %ld\n", totalAlokasi, totalTerpakai);
 }
 
+/* Selection Sort: sisa terbesar ke terkecil */
 void selectionSort() {
     int i, j, maks;
     struct Kantong temp;
@@ -243,6 +181,7 @@ void selectionSort() {
     }
 }
 
+/* Linear Search: mengembalikan indeks, atau -1 jika tidak ada */
 int cariIndex(char kunci[]) {
     int i;
     for (i = 0; i < jumlah; i++) {
@@ -254,12 +193,14 @@ int cariIndex(char kunci[]) {
 void cariKantong() {
     char kunci[6];
     int i;
+
     if (jumlah == 0) {
         printf("Belum ada data.\n");
         return;
     }
     printf("Kode kantong: ");
-    scanf("%5s", kunci);
+    if (scanf("%5s", kunci) != 1) return;
+    buangSisaBaris();
     i = cariIndex(kunci);
     if (i == -1) printf("Kantong tidak ditemukan.\n");
     else printf("%s | %s | Alokasi %ld | Terpakai %ld | Sisa %ld\n",
@@ -267,23 +208,87 @@ void cariKantong() {
                 data[i].alokasi, data[i].terpakai, data[i].sisa);
 }
 
-/* TODO: belum diisi pada versi ini */
-void tambahKantong() { }
+/* Kantong baru dibuat dengan memindahkan dana dari kantong yang sudah ada,
+   sehingga total alokasi semua kantong tidak berubah. */
+void tambahKantong() {
+    char kode[6];
+    char nama[30];
+    char sumber[6];
+    long alokasi;
+    int idxSumber;
 
-/* Versi awal: hanya satu mode pembagian (belum ada Mode Hemat) */
+    if (jumlah >= MAKS) {
+        printf("Kapasitas kantong sudah penuh.\n");
+        return;
+    }
+    if (jumlah == 0) {
+        printf("Belum ada kantong sumber dana. Lakukan alokasi ulang (menu 6).\n");
+        return;
+    }
+
+    printf("Kode kantong (maksimal 5 karakter): ");
+    if (scanf("%5s", kode) != 1) return;
+    buangSisaBaris();
+
+    if (cariIndex(kode) != -1) {
+        printf("Kode kantong sudah digunakan.\n");
+        return;
+    }
+
+    printf("Nama kantong: ");
+    if (scanf(" %29[^\n]", nama) != 1) return;
+    buangSisaBaris();
+
+    printf("Ambil dana dari kantong (kode): ");
+    if (scanf("%5s", sumber) != 1) return;
+    buangSisaBaris();
+    idxSumber = cariIndex(sumber);
+    if (idxSumber == -1) {
+        printf("Kantong sumber tidak ditemukan.\n");
+        return;
+    }
+    if (data[idxSumber].sisa <= 0) {
+        printf("Kantong sumber tidak punya sisa dana.\n");
+        return;
+    }
+
+    alokasi = bacaAngka("Dana dipindahkan", 1, data[idxSumber].sisa);
+    if (alokasi < 0) return;
+
+    /* pindahkan dana: total alokasi tetap sama */
+    data[idxSumber].alokasi -= alokasi;
+    data[idxSumber].sisa -= alokasi;
+
+    setKantong(jumlah, kode, nama, alokasi, 0);
+    jumlah++;
+    printf("Kantong %s dibuat dari %s sebesar %ld.\n", kode, sumber, alokasi);
+}
+
 void alokasiOtomatis() {
     long pemasukan, biayaKos, sisaBersih;
     long makan, tabungan, kuliah, hiburan;
 
-    pemasukan = bacaAngka("Total pemasukan", 1, 1000000000L);
-    biayaKos = bacaAngka("Pengeluaran tetap", 0, pemasukan);
+    pemasukan = bacaAngka("Total pemasukan", 1, MAKS_UANG);
+    if (pemasukan < 0) return;
+    biayaKos = bacaAngka("Pengeluaran tetap (bayar kos/kebutuhan wajib)", 0, pemasukan);
+    if (biayaKos < 0) return;
 
     sisaBersih = pemasukan - biayaKos;
-    makan = sisaBersih * 50 / 100;
-    tabungan = sisaBersih * 20 / 100;
-    kuliah = sisaBersih * 15 / 100;
-    hiburan = sisaBersih - makan - tabungan - kuliah;
+    if (sisaBersih < BATAS_HEMAT) {
+        makan = sisaBersih * 65 / 100;
+        tabungan = sisaBersih * 20 / 100;
+        kuliah = sisaBersih - makan - tabungan;
+        hiburan = 0;
+        printf("Mode Hemat aktif.\n");
+    } else {
+        makan = sisaBersih * 50 / 100;
+        tabungan = sisaBersih * 20 / 100;
+        kuliah = sisaBersih * 15 / 100;
+        hiburan = sisaBersih - makan - tabungan - kuliah;
+        printf("Mode normal aktif.\n");
+    }
 
+    /* Alokasi mengganti seluruh daftar dengan lima kantong anggaran. */
     setKantong(0, "KOS", "Bayar Kos", biayaKos, biayaKos);
     setKantong(1, "MKN", "Makan & Harian", makan, 0);
     setKantong(2, "TAB", "Tabungan", tabungan, 0);
@@ -291,14 +296,14 @@ void alokasiOtomatis() {
     setKantong(4, "HIB", "Hiburan", hiburan, 0);
     jumlah = 5;
 
-    printf("Alokasi selesai. Sisa bersih: %ld\n", sisaBersih);
+    printf("Alokasi otomatis selesai. Sisa bersih: %ld\n", sisaBersih);
+    printf("Batas aman makan per hari: %ld\n", makan / 30);
 }
 
-/* Versi awal: belum ada peringatan Menipis/Habis */
 void catatPengeluaran() {
     char kode[6];
     long nominal;
-    int idx;
+    int idx, s;
 
     if (jumlah == 0) {
         printf("Belum ada kantong.\n");
@@ -306,14 +311,16 @@ void catatPengeluaran() {
     }
 
     printf("Kode kantong: ");
-    scanf("%5s", kode);
+    if (scanf("%5s", kode) != 1) return;
+    buangSisaBaris();
     idx = cariIndex(kode);
     if (idx == -1) {
         printf("Kantong tidak ditemukan.\n");
         return;
     }
 
-    nominal = bacaAngka("Nominal pengeluaran", 1, 1000000000L);
+    nominal = bacaAngka("Nominal pengeluaran", 1, MAKS_UANG);
+    if (nominal < 0) return;
     if (nominal > data[idx].sisa) {
         printf("Pengeluaran melebihi sisa kantong (%ld).\n", data[idx].sisa);
         return;
@@ -323,14 +330,46 @@ void catatPengeluaran() {
     data[idx].sisa -= nominal;
     printf("Pengeluaran dicatat. Sisa kantong %s: %ld\n",
            data[idx].kode, data[idx].sisa);
+
+    s = statusKantong(data[idx]);
+    if (s == 0)
+        printf("PERINGATAN: kantong %s sudah HABIS!\n", data[idx].nama);
+    else if (s == 1)
+        printf("PERINGATAN: kantong %s MENIPIS!\n", data[idx].nama);
 }
+
 
 int main() {
     int pilihan;
-    isiDataContoh();
+    long tambah;
+
+    printf("=== SETUP ANGGARAN BULANAN ===\n");
+    printf("Masukkan pemasukan dan pengeluaran tetap terlebih dahulu.\n");
+    alokasiOtomatis();
+    if (jumlah == 0) {
+        printf("Input selesai. Program dihentikan.\n");
+        return 0;
+    }
+
+    printf("\n=== KANTONG YANG TERSEDIA ===\n");
+    tampilRekap();
+    while (1) {
+        tambah = bacaAngka("Tambah kantong baru? (0=Tidak, 1=Ya)", 0, 1);
+        if (tambah < 0) {
+            printf("Input selesai. Program dihentikan.\n");
+            return 0;
+        }
+        if (tambah == 0) break;
+        tambahKantong();
+    }
+
     do {
         tampilMenu();
         pilihan = (int) bacaAngka("Pilih", 0, 7);
+        if (pilihan < 0) {
+            printf("Input selesai. Program dihentikan.\n");
+            break;
+        }
         switch (pilihan) {
             case 1: catatPengeluaran(); break;
             case 2: tampilRekap(); break;
@@ -347,7 +386,9 @@ int main() {
 
 ```
 
+
 ## 5. Kendala dan Upaya Perbaikan
 
-* **Kendala:** 
-* **Upaya Perbaikan:** 
+**Kendala:**
+
+**Upaya perbaikan:** 
