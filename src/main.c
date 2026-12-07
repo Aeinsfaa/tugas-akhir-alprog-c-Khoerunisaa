@@ -36,8 +36,6 @@ void buangSisaBaris() {
     while ((c = getchar()) != '\n' && c != EOF);
 }
 
-/* Membaca angka, mengulang sampai valid dan masuk rentang.
-   Mengembalikan -1 jika input sudah habis. */
 int bacaAngka(char pesan[], int min, int max) {
     int angka;
     while (1) {
@@ -56,7 +54,6 @@ int bacaAngka(char pesan[], int min, int max) {
     }
 }
 
-/* Mengisi satu kantong di posisi i */
 void setKantong(int i, char kode[], char nama[], int alokasi, int terpakai) {
     strcpy(data[i].kode, kode);
     strcpy(data[i].nama, nama);
@@ -65,7 +62,6 @@ void setKantong(int i, char kode[], char nama[], int alokasi, int terpakai) {
     data[i].sisa = alokasi - terpakai;
 }
 
-/* 0 = Habis, 1 = Menipis, 2 = Aman, 3 = Tidak aktif, 4 = Lunas */
 int statusKantong(struct Kantong k) {
     if (strcmp(k.kode, "KOS") == 0) return 4;
     if (k.alokasi == 0) return 3;
@@ -100,7 +96,6 @@ void tampilRekap() {
     printf("Total alokasi: %d | Total terpakai: %d\n", totalAlokasi, totalTerpakai);
 }
 
-/* Selection Sort: sisa terbesar ke terkecil */
 void selectionSort() {
     int i, j, maks;
     struct Kantong temp;
@@ -122,7 +117,6 @@ void selectionSort() {
     }
 }
 
-/* Linear Search: mengembalikan indeks, atau -1 jika tidak ada */
 int cariIndex(char kunci[]) {
     int i;
     for (i = 0; i < jumlah; i++) {
@@ -149,8 +143,6 @@ void cariKantong() {
                 data[i].alokasi, data[i].terpakai, data[i].sisa);
 }
 
-/* Kantong baru dibuat dengan memindahkan dana dari kantong yang sudah ada,
-   sehingga total alokasi semua kantong tidak berubah. */
 void tambahKantong() {
     char kode[6];
     char nama[30];
@@ -196,7 +188,6 @@ void tambahKantong() {
     alokasi = bacaAngka("Dana dipindahkan", 1, data[idxSumber].sisa);
     if (alokasi < 0) return;
 
-    /* pindahkan dana: total alokasi tetap sama */
     data[idxSumber].alokasi -= alokasi;
     data[idxSumber].sisa -= alokasi;
 
@@ -229,7 +220,6 @@ void alokasiOtomatis() {
         printf("Mode normal aktif.\n");
     }
 
-    /* Alokasi mengganti seluruh daftar dengan lima kantong anggaran. */
     setKantong(0, "KOS", "Bayar Kos", biayaKos, biayaKos);
     setKantong(1, "MKN", "Makan & Harian", makan, 0);
     setKantong(2, "TAB", "Tabungan", tabungan, 0);

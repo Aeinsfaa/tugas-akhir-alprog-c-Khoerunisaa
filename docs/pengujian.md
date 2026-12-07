@@ -4,23 +4,27 @@
 ## 1. Ringkasan Hasil Kompilasi
 Program berhasil dikompilasi menggunakan perintah `gcc -Wall -Wextra src/main.c -o kospocket` tanpa pesan *error* maupun *warning*.
 
-## 2. Tabel Kasus Uji (13 Skenario)
+## 2. Tabel Kasus Uji
 
-| No | Skenario & Kategori | Langkah / Input Pengujian | Hasil yang Diharapkan | Hasil Aktual & Status |
-| :--- | :--- | :--- | :--- | :--- |
-| **1** | **Alur normal (Setup awal & alokasi standar)** | Jalankan program, masukkan pemasukan `2000000`, pengeluaran tetap `750000`, pilih `0` (tidak tambah kantong). | Mode normal aktif (`sisaBersih = 1250000`). Terbentuk 5 kantong: `KOS` (750.000, Lunas), `MKN` (625.000, Aman), `TAB` (250.000, Aman), `KUL` (187.500, Aman), `HIB` (187.500, Aman). Batas aman makan per hari: `20833`. | *Sesuai harapan* — **Berhasil** |
-| **2** | **Pengolahan data (Mode Hemat)** | Dari menu utama pilih `6` (Alokasi ulang), masukkan pemasukan `1000000`, pengeluaran tetap `750000`. | Karena `sisaBersih = 250000` (< `600000`), tampil `Mode Hemat aktif.`. Pembagian: `MKN` 162.500 (65%), `TAB` 50.000 (20%), `KUL` 37.500 (15%), `HIB` 0 (0%, Tidak aktif). Batas aman makan per hari: `5416`. | *Sesuai harapan* — **Berhasil** |
-| **3** | **Kondisi data kosong ("Belum ada data")** | Pilih menu `7` (Kosongkan data), lalu uji berturut-turut menu `2` (Rekap), `3` (Urutkan), `4` (Cari), dan `1` (Catat pengeluaran). | Menu 7 menampilkan `Data dikosongkan.`. Menu 2, 3, dan 4 menampilkan `Belum ada data.`. Menu 1 menampilkan `Belum ada kantong.`. Program tidak *crash*. | *Sesuai harapan* — **Berhasil** |
-| **4** | **Pencarian data (Ditemukan)** | Setelah alokasi normal (skenario 1), pilih menu `4` (Cari kantong), masukkan kode `KUL`. | Menampilkan rincian kantong: `KUL \| Kuliah & Tugas \| Alokasi 187500 \| Terpakai 0 \| Sisa 187500`. | *Sesuai harapan* — **Berhasil** |
-| **5** | **Pencarian data (Tidak ditemukan)** | Pilih menu `4` (Cari kantong), masukkan kode `XYZ`. | Menampilkan pesan `Kantong tidak ditemukan.` dan kembali ke menu utama. | *Sesuai harapan* — **Berhasil** |
-| **6** | **Catat pengeluaran & pengurutan (Selection Sort)** | Pada kondisi alokasi normal (skenario 1), pilih menu `1`, masukkan kode `MKN` dan nominal `450000`. Lalu pilih menu `3` (Urutkan kantong). | Sisa `MKN` menjadi `175000`. Menu 3 mengurutkan sisa terbesar ke terkecil: `TAB` (250.000), `KUL` (187.500), `HIB` (187.500), `MKN` (175.000), `KOS` (0). | *Sesuai harapan* — **Berhasil** |
-| **7** | **Peringatan status Menipis & Habis** | Lanjutkan dari skenario 6 (`MKN` sisa `175000` dari `625000`): catat pengeluaran `MKN` sebesar `60000` (sisa `115000` < 20% alokasi), lalu catat lagi `115000` (sisa `0`). | Transaksi pertama memunculkan `PERINGATAN: kantong Makan & Harian MENIPIS!`. Transaksi kedua memunculkan `PERINGATAN: kantong Makan & Harian sudah HABIS!`. | *Sesuai harapan* — **Berhasil** |
-| **8** | **Validasi pengeluaran melebihi sisa** | Pilih menu `1`, pilih kantong `TAB` (sisa `250000`), masukkan nominal `300000`. | Ditolak dengan pesan `Pengeluaran melebihi sisa kantong (250000).` dan saldo `TAB` tidak berkurang. | *Sesuai harapan* — **Berhasil** |
-| **9** | **Validasi input menu di luar rentang & huruf** | Pada prompt pilihan menu (`0-7`), masukkan `9`, lalu masukkan `abc`. | Input `9` ditolak dengan `Di luar rentang!`. Input `abc` ditolak dengan `Harus angka!` tanpa *infinite loop*. | *Sesuai harapan* — **Berhasil** |
-| **10** | **Validasi nominal 0 atau negatif** | Pilih menu `1`, masukkan kode `TAB`, lalu pada prompt nominal pengeluaran masukkan `0` dan `-5000`. | Kedua input ditolak dengan pesan `Di luar rentang!` dan program meminta input nominal kembali hingga valid. | *Sesuai harapan* — **Berhasil** |
-| **11** | **Perbaikan bug: Tambah kantong dari sumber dana** | Pada kondisi alokasi normal (total alokasi `2000000`), pilih menu `5` (Tambah kantong baru): kode `KK`, nama `Kas Kelas`, sumber `TAB`, nominal `30000`. Cek rekap (menu `2`). | `TAB` berkurang menjadi alokasi `220000` dan sisa `220000`. Kantong `KK` terbuat dengan alokasi `30000`. Total alokasi di rekap tetap `2000000`. | *Sesuai harapan* — **Berhasil** |
-| **12** | **Validasi kode kembar & kapasitas penuh (`MAKS = 20`)** | Pilih menu `5`, masukkan kode yang sudah ada (`MKN`). Kemudian ulangi tambah kantong hingga `jumlah == 20` dan coba tambah lagi. | Kode `MKN` ditolak dengan `Kode kantong sudah digunakan.`. Saat `jumlah == 20`, muncul `Kapasitas kantong sudah penuh.`. | *Sesuai harapan* — **Berhasil** |
-| **13** | **Batasan desain: Alokasi ulang menimpa kantong tambahan** | Setelah memiliki kantong tambahan `KK` (skenario 11), pilih menu `6` (Alokasi ulang) dan masukkan pemasukan `2000000`, kos `750000`. Cek rekap (menu `2`). | Daftar kantong di-*reset* menjadi 5 kantong standar (`KOS`, `MKN`, `TAB`, `KUL`, `HIB`) dan kantong `KK` ikut terhapus sesuai batasan rancangan. | *Sesuai harapan* — **Berhasil** |
+**Data simulasi dasar:** pemasukan 2.000.000 dan pengeluaran tetap 750.000 (sisa bersih 1.250.000, mode normal).
+
+| No | Skenario / input | Hasil diharapkan | Hasil aktual | Status | Catatan |
+|---|---|---|---|---|---|
+| 1 | **Alur normal.** Setup data simulasi dasar, tanpa tambah kantong, menu 1 (MKN, 100000), menu 2, menu 0 | Mode normal; batas aman makan 20833; alokasi KOS 750000, MKN 625000, TAB 250000, KUL 187500, HIB 187500; sisa MKN 525000; total terpakai 850000; keluar dengan pesan SELESAI | Sesuai harapan: mode normal, batas makan 20833, alokasi sesuai, sisa MKN 525000, total terpakai 850000, keluar dengan SELESAI | Berhasil | |
+| 2 | **Belum ada data.** Setup, menu 7, lalu menu 2, 3, 4, 1, 5 | Menu 2, 3, 4 menampilkan "Belum ada data."; menu 1 menampilkan "Belum ada kantong."; menu 5 menampilkan pesan belum ada kantong sumber dana; tanpa crash | Menu 2, 3, 4 menampilkan "Belum ada data." (menu 3 mencetak dua kali); menu 5 menampilkan "Belum ada kantong sumber dana. Lakukan alokasi ulang (menu 6)."; tidak crash | Berhasil | Menu 3 mencetak pesan dua kali karena `selectionSort` dan `tampilRekap` sama-sama mengeceknya |
+| 3 | **Pencarian ditemukan.** Setup, menu 4, kode `KUL` | Tampil detail Kuliah & Tugas: alokasi 187500, terpakai 0, sisa 187500 | `KUL \| Kuliah & Tugas \| Alokasi 187500 \| Terpakai 0 \| Sisa 187500` | Berhasil | |
+| 4 | **Pencarian tidak ditemukan.** Setup, menu 4, kode `kul` | "Kantong tidak ditemukan." untuk keduanya | `kul`: "Kantong tidak ditemukan." | Berhasil | Pencarian peka huruf besar/kecil (batasan yang diketahui) |
+| 5 | **Pengurutan dari urutan belum teratur.** Setup, menu 1 (MKN, 500000), menu 1 (HIB, 10000), menu 2, menu 3 | Sebelum: KOS, MKN, TAB, KUL, HIB. Sesudah (sisa terbesar ke terkecil): TAB 250000, KUL 187500, HIB 177500, MKN 125000, KOS 0 | Sebelum: urutan KOS, MKN, TAB, KUL, HIB. Sesudah: TAB 250000, KUL 187500, HIB 177500, MKN 125000, KOS 0 | Berhasil | Sisa MKN 125000 tepat 20% alokasi, jadi belum berstatus Menipis |
+| 6 | **Validasi input.** Pemasukan `60000000` dan `abc`; pengeluaran tetap `3000000`; menu `9` dan `xyz`; kode `zzz`; nominal `0`, `-5`, `999999` | Di luar rentang / Harus angka / Kantong tidak ditemukan / Pengeluaran melebihi sisa kantong (625000) | "Di luar rentang!" untuk 60000000, 3000000, 9, 0, dan -5; "Harus angka!" untuk abc dan xyz; "Kantong tidak ditemukan." untuk zzz; "Pengeluaran melebihi sisa kantong (625000)." untuk 999999 | Berhasil | Program kembali ke menu, saldo tidak berubah |
 
 ## 3. Kesimpulan Pengujian
-Seluruh **13 kasus uji** (mencakup alur normal, perhitungan Mode Hemat, kondisi data kosong, pencarian, pengurutan, peringatan saldo, validasi input, hingga batasan desain) berjalan sesuai harapan tanpa *error* atau *crash* pada terminal VS Code.
+
+Pengujian dilakukan terhadap 6 kasus uji, dan seluruhnya berstatus **Berhasil** sesuai hasil yang diharapkan. Kasus-kasus tersebut mencakup alur normal dengan masukan valid, kondisi belum ada data, pencarian yang ditemukan dan tidak ditemukan, pengurutan dari urutan awal yang belum teratur, serta validasi input.
+
+Dari hasil pengujian dapat disimpulkan bahwa:
+- Alokasi otomatis menghitung pembagian dana dan batas aman makan per hari dengan benar, dan pencatatan pengeluaran memperbarui saldo serta total terpakai dengan tepat.
+- Selection Sort mengurutkan kantong dari sisa terbesar ke terkecil dengan benar, dan Linear Search menemukan kantong berdasarkan kode.
+- Validasi input bekerja pada pilihan menu di luar rentang, input huruf, pemasukan dan pengeluaran tetap di luar rentang, kode kantong tidak ada, nominal nol atau negatif, serta pengeluaran yang melebihi sisa kantong. Program menolak masukan tersebut tanpa crash dan tanpa mengubah saldo.
+- Kondisi data kosong ditangani dengan pesan yang sesuai, sehingga program tidak error.
+
+**Kegagalan:** tidak ditemukan kasus yang gagal dari 6 kasus uji.

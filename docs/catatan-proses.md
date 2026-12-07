@@ -1,23 +1,20 @@
 # Catatan Proses KosPocket
 
 
-## Entri 1: Tahap 1 (Usulan Masalah)
-- **Tanggal:** 2 Desember 2026 
-- **Pekerjaan:** Menentukan masalah (uang bulanan mahasiswa kos habis sebelum akhir bulan), mewawancarai satu teman kelas dan merefleksikan pengalaman sendiri, lalu menulis usulan masalah.
-- **Kendala/keputusan:** 
-- **Perubahan:** 
+## Tahap 1 (Persiapan dan Usulan Masalah)
+- **Tanggal:** 2 Desember 2026
+- **Pekerjaan:** Menentukan ide KosPocket, yaitu program auto-budgeting untuk mahasiswa kos. Menyiapkan lingkungan kerja: compiler gcc, VS Code, dan repositori GitHub publik beserta struktur foldernya. Mewawancarai satu teman kelas dan merefleksikan pengalaman sendiri dengan 4 pertanyaan: uang biasanya habis tanggal berapa, pengeluaran yang paling bocor, cara mencatat, dan fitur yang dibutuhkan. Hasilnya ditulis per responden agar jelas siapa yang menyebut kebutuhan apa, lalu mulai menyusun dan menulis usulan masalahnya.
 
-## Entri 2: Tahap 2 (Rancangan dan Progres)
-- **Tanggal:** 2 Desember sampai 
-- **Pekerjaan:** Menyusun rancangan struct dan daftar fungsi, membuat flowchart, lalu menyusun versi non-final yang bisa dijalankan.
-- **Kendala/keputusan:** 
-- **Perubahan:** 
+## Tahap 2 (Rancangan dan Progres Kode)
 
-## Entri 3: Tahap 3 (Hasil Akhir)
-**Tanggal:** 
-**Pekerjaan:** Melengkapi fitur (Mode Hemat, peringatan, batas aman makan) dan menguji program.
-**Kendala/keputusan:** Total alokasi bertambah menjadi Rp2.030.000 setelah menambah kantong.
-**Perubahan:** `tambahKantong()` diubah agar memindahkan dana dari kantong sumber.
-**Cuplikan (opsional):**
-Sebelum: kantong baru diisi alokasi bebas.
-Sesudah: dana dikurangi dari kantong sumber, total tetap Rp2.000.000.
+### Rancangan
+- **Tanggal:** 3 Desember 2026 sampai 4 Desember 2026
+- **Pekerjaan:** Menyusun rancangan struct, daftar fungsi, dan alur program. Mensederhanakan rancangan dari menggunakan 2 struct, menjadi satu struct 'kantong'. Lalu juga mulai menentukan fungsi yang dipakai, yaitu sekitar 9 fungsi, dan mengatur fitur inti. Pos kos dijadikan kantong tersendiri supaya tersedia 5 data contoh, pencarian dibatasi berdasarkan kode kantong, dan fitur yang tidak dikerjakan dimasukkan ke bagian batasan. Alur program awalnya ditulis sebagai pseudocode, lalu diganti dengan flowchart yang dibuat sendiri di draw.io. Flowchart utama sudah mencakup seluruh alur termasuk sorting dan searching.
+
+### Progres Kode
+- **Tanggal:** 4 Desember 2026 sampai 6 Desember 2026
+- **Pekerjaan:** Menjalankan kerangka program pertama di OneCompiler sebagai percobaan awal, berisi menu, validasi input, rekap, Selection Sort, dan Linear Search. Fungsi tambah kantong, alokasi otomatis, dan catat pengeluaran sengaja dikosongkan dulu agar dikerjakan bertahap. Lalu menguji versi yang sudah ada isinya, tapi masih ada yang terasa belum pas sehingga kodenya di revisi sekitar 3-5x.
+
+## Tahap 3 (Penyelesaian Akhir)
+- **Tanggal:** 6 Desember 2026 sampai 8 Desember 2026
+- **Pekerjaan:** Melengkapi kode final: setup anggaran, Mode Hemat, tambah kantong, peringatan Menipis/Habis, dan batas aman makan per hari.  Ditemukan bahwa alokasi ulang (menu 6) menghapus kantong tambahan; ini diputuskan tetap sebagai batasan karena menu 6 berfungsi sebagai "mulai bulan baru". Batas input uang diturunkan dari Rp30.000.000 menjadi Rp5.000.000 karena lebih realistis untuk uang bulanan mahasiswa. Setelah itu melengkapi penyusunan rancangan, mengisi laporan pengujian, mengisi catatan progres, mencatat penggunaan ai, dan menyusun laporan akhir.
