@@ -3,7 +3,7 @@
 
 #define MAKS 20
 #define BATAS_HEMAT 600000
-#define MAKS_UANG 5000000   /* batas input uang: Rp5.000.000 */
+#define MAKS_UANG 5000000   
 
 struct Kantong {
     char kode[6];
@@ -15,8 +15,6 @@ struct Kantong {
 
 struct Kantong data[MAKS];
 int jumlah = 0;
-
-/* ---------- FUNGSI ---------- */
 
 void tampilMenu() {
     printf("\n=== KOSPOCKET ===\n");
@@ -30,7 +28,6 @@ void tampilMenu() {
     printf("0. Keluar\n");
 }
 
-/* Membuang sisa karakter di baris input */
 void buangSisaBaris() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
@@ -66,7 +63,7 @@ int statusKantong(struct Kantong k) {
     if (strcmp(k.kode, "KOS") == 0) return 4;
     if (k.alokasi == 0) return 3;
     if (k.sisa == 0) return 0;
-    if (k.sisa * 5 < k.alokasi) return 1;   /* sisa < 20% alokasi */
+    if (k.sisa * 5 < k.alokasi) return 1;
     return 2;
 }
 
@@ -268,8 +265,6 @@ void catatPengeluaran() {
     else if (s == 1)
         printf("PERINGATAN: kantong %s MENIPIS!\n", data[idx].nama);
 }
-
-/* ---------- MAIN ---------- */
 
 int main() {
     int pilihan, tambah;
