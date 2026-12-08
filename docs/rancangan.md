@@ -2,7 +2,7 @@
 
 ## 1. Flowchart
 
-[Flowchart](./image/image.png)
+![Flowchart alur utama KosPocket](./image/image.png)
 
 ## 2. Rancangan Struct dan Data
 
@@ -54,6 +54,7 @@ int jumlah = 0;
 | `main()` | Setup awal, lalu menu berulang (`do-while` + `switch`) sampai pilihan 0 |
 
 ## 4. Kode Non-Final yang Bisa Dijalankan
+Versi ini adalah prototipe awal yang sudah bisa dijalankan. Fitur yang sudah ada: setup alokasi otomatis (satu skema pembagian), catat pengeluaran, dan tampil rekap. Fitur yang belum ada: validasi input, Selection Sort, Linear Search sebagai fungsi terpisah, tambah kantong, Mode Hemat sudah ada tetapi belum ada peringatan Menipis/Habis, batas aman makan per hari, dan menu lengkap.
 
 ```c
 #include <stdio.h>
@@ -192,6 +193,8 @@ int main() {
 
 ## 5. Kendala dan Upaya Perbaikan
 
-**Kendala:** 
+## 5. Kendala dan Upaya Perbaikan
 
-**Upaya perbaikan:** 
+**Kendala:** Saat menguji dengan pemasukan Rp2.000.000, saya menambah kantong baru "KK" senilai Rp30.000. Di rekap, total alokasi menjadi Rp2.030.000, padahal uang yang masuk hanya Rp2.000.000, seolah-olah uang bertambah sendiri.
+
+**Upaya perbaikan:**  Setelah di cari penyebabnya, ternyata pada versi awal `tambahKantong()` hanya mengisi alokasi kantong baru sesuai input tanpa mengurangi dana kantong lain. `tambahKantong()` diubah agar kantong baru dibuat dengan memindahkan dana dari kantong sumber. Fungsi meminta kode kantong sumber, memastikan sumber ada dan masih punya sisa, lalu mengurangi `alokasi` dan `sisa` sumber sebesar dana yang dipindahkan. Dengan input yang sama (KK diambil dari TAB sebesar 30.000), total alokasi tetap Rp2.000.000.

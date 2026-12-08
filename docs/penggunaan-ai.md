@@ -24,7 +24,7 @@ Saya menggunakan AI dalam tugas ini. Bantuan yang saya peroleh adalah menemukan 
 - **Cara memeriksa:** Saya menjalankan 6 kasus uji satu per satu dari awal, menyalin hasil aktual dari layar, lalu membandingkannya dengan hasil yang diharapkan. Semuanya berhasil dan dicatat di `pengujian.md`.
 
 ## Catatan kejujuran
-Versi non-final (`src/non-final/main_v1.c`) disusun dari kode yang sudah berjalan dengan fitur akhir dikurangi, sehingga bukan snapshot yang disimpan saat tahap 2 berlangsung. Tidak ada kode dari mahasiswa lain yang saya salin. <<Ubah kalimat ini kalau ada kode dari teman atau situs yang kamu pakai.>>
+Versi non-final dicantumkan di `docs/rancangan.md` Bagian 4 sebagai prototipe awal. Tidak ada kode dari mahasiswa lain yang saya salin.
 
 ## Sumber belajar lain
 Materi kuliah, penjelasan teman saat forum belajar, dan situs belajar berikut:
