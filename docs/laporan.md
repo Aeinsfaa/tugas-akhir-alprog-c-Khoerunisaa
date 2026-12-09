@@ -31,7 +31,7 @@ Bukti diperoleh dari wawancara singkat dengan satu teman kelas (anonim, mahasisw
 - Kantong tambahan dibuat dengan memindahkan dana dari kantong yang ada, dan pengeluaran tidak bisa melebihi sisa kantong.
 - Tidak ada fitur edit atau hapus. Pencarian hanya berdasarkan kode kantong dan peka huruf besar/kecil (`kul` tidak sama dengan `KUL`).
 - Kode kantong maksimal 5 karakter tanpa spasi, nama maksimal 29 karakter, jumlah kantong maksimal 20, dan input uang maksimal Rp5.000.000 (angka yang realistis untuk uang bulanan mahasiswa).
-- Setelah pengurutan, urutan kantong di memori berubah permanen; kantong kos berada di akhir karena sisanya 0.
+- Setelah pengurutan, urutan kantong di memori berubah permanen.
 
 ## 4. Algoritma Program
 Alur lengkap ada pada flowchart berikut.

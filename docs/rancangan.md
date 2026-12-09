@@ -41,7 +41,7 @@ int jumlah = 0;
 | --- | --- |
 | `tampilMenu()` | Menampilkan menu utama (0-7) |
 | `buangSisaBaris()` | Membuang sisa karakter di baris input agar input berikutnya tidak kacau |
-| `bacaAngka(pesan, min, max)` | Membaca angka; menolak huruf dan nilai di luar rentang, mengulang sampai valid; mengembalikan -1 jika input habis |
+| `bacaAngka(pesan, min, max)` | Membaca angka; menolak huruf dan nilai di luar rentang, mengulang sampai valid |
 | `setKantong(i, kode, nama, alokasi, terpakai)` | Mengisi kantong di indeks i dan menghitung sisa |
 | `statusKantong(k)` | Menentukan status kantong (Habis, Menipis, Aman, Tidak aktif, Lunas) |
 | `tampilRekap()` | Menampilkan tabel kantong, status, total alokasi, dan total terpakai |
