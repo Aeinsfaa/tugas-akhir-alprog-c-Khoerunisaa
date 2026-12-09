@@ -306,6 +306,6 @@ int main() {
             case 7: jumlah = 0; printf("Data dikosongkan.\n"); break;
         }
     } while (pilihan != 0);
-    printf("SELESAI\n");
+    printf("TERIMA KASIH!\n");
     return 0;
 }

@@ -30,14 +30,14 @@
 | Konsep | Lokasi |
 |---|---|
 | Array of struct | `struct Kantong` dan `struct Kantong data[MAKS]` (kapasitas 20), pencacah `jumlah` |
-| Fungsi buatan sendiri (13 di luar `main`) | `tampilMenu`, `buangSisaBaris`, `bacaAngka`, `setKantong`, `statusKantong`, `tampilRekap`, `selectionSort`, `cariIndex`, `cariKantong`, `tambahKantong`, `alokasiOtomatis`, `catatPengeluaran` (dan `main`) |
+| Fungsi buatan sendiri (12 di luar `main`) | `tampilMenu`, `buangSisaBaris`, `bacaAngka`, `setKantong`, `statusKantong`, `tampilRekap`, `selectionSort`, `cariIndex`, `cariKantong`, `tambahKantong`, `alokasiOtomatis`, `catatPengeluaran` (dan `main`) |
 | Sorting | `selectionSort()` (sisa terbesar ke terkecil) |
 | Searching | `cariIndex()` (Linear Search berdasarkan kode), dipakai oleh `cariKantong`, `catatPengeluaran`, `tambahKantong` |
 | Percabangan dan perulangan | `do-while` + `switch` di `main`, `if` di semua fungsi, `for` di rekap, sorting, dan searching |
 | Validasi | `bacaAngka()` dan pengecekan `jumlah == 0`, `jumlah >= MAKS` |
 
 ## Cara Menjalankan
-**Lingkungan pengujian:** <<OS>>, <<versi gcc>>, terminal VS Code.
+**Lingkungan pengujian:** Windows 11, gcc 16.2.0 (MSYS2), terminal VS Code.
 
 ```
 gcc -Wall -Wextra src/main.c -o kospocket
