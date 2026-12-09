@@ -11,7 +11,7 @@ Entitas utama masalah ini adalah **kantong dana**, yaitu wadah uang yang punya j
 ```c
 #define MAKS 20
 #define BATAS_HEMAT 600000  
-#define MAKS_UANG 3000000
+#define MAKS_UANG 5000000
 
 struct Kantong {
     char kode[6];    
@@ -54,7 +54,7 @@ int jumlah = 0;
 | `main()` | Setup awal, lalu menu berulang (`do-while` + `switch`) sampai pilihan 0 |
 
 ## 4. Kode Non-Final yang Bisa Dijalankan
-Versi ini adalah prototipe awal yang sudah bisa dijalankan. Fitur yang sudah ada: setup alokasi otomatis (satu skema pembagian), catat pengeluaran, dan tampil rekap. Fitur yang belum ada: validasi input, Selection Sort, Linear Search sebagai fungsi terpisah, tambah kantong, Mode Hemat sudah ada tetapi belum ada peringatan Menipis/Habis, batas aman makan per hari, dan menu lengkap.
+Versi ini adalah prototipe awal yang sudah bisa dijalankan. Fitur yang sudah ada: setup alokasi otomatis dengan Mode Hemat, catat pengeluaran, dan tampil rekap. Fitur yang belum ada: validasi input, Selection Sort, Linear Search, tambah kantong, peringatan Menipis/Habis, batas aman makan per hari, dan menu lengkap.
 
 ```c
 #include <stdio.h>
@@ -62,6 +62,7 @@ Versi ini adalah prototipe awal yang sudah bisa dijalankan. Fitur yang sudah ada
 
 #define MAKS 20
 #define BATAS_HEMAT 600000
+#define MAKS_UANG 5000000
 
 struct Kantong {
     char kode[6];
@@ -193,7 +194,6 @@ int main() {
 
 ## 5. Kendala dan Upaya Perbaikan
 
-## 5. Kendala dan Upaya Perbaikan
+**Kendala:** Selama pengembangan dan pengujian program KosPocket, terdapat dua kendala utama yang memengaruhi logika data maupun alur pengujian. Pertama, saat menambahkan kantong baru setelah alokasi awal Rp2.000.000, total alokasi pada rekap tercatat menjadi Rp2.030.000 (dana seolah bertambah sendiri) karena kantong baru menambah alokasi tanpa mengambil dana dari kantong yang sudah ada. Kedua, saat menjalankan pengujian skenario input di OneCompiler, sempat muncul *Execution timed out* ketika aliran input habis, sehingga proses pengujian terhambat bila dijalankan di lingkungan tersebut.
 
-**Kendala:** Selama proses pengerjaan dan pengujian program KosPocket, sempat muncul kendala berupa infinite loop saat pembacaan input berlangsung. Kondisi ini terjadi ketika input yang dimasukkan tidak sesuai dengan format yang diminta (misalnya mengetik huruf saat diminta angka) atau ketika aliran input berakhir/mencapai EOF, sehingga perulangan pembacaan input terus berputar tanpa berhenti dan program tidak dapat melanjutkan ke tahap berikutnya secara normal.
-**Upaya perbaikan:**  Untuk mengatasi masalah tersebut, aku meminta ai untuk mengoreksi dan menjelaskan apa yang kurang dari kodenya. Dari proses koreksi tersebut, ditemukan bahwa penyebabnya berkaitan dengan sisa karakter di buffer stdin yang tidak ikut dibersihkan ketika scanf gagal membaca angka, serta penanganan kondisi akhir input (EOF) yang perlu dipastikan agar loop tidak terus berputar saat input sudah habis. Setelah penyebabnya ditemukan, fungsi buangSisaBaris() diperkuat dengan kondisi berhenti sampai karakter newline ('\n') atau EOF dan dipanggil pada alur validasi input, dilengkapi dengan pengecekan feof(stdin) pada fungsi bacaAngka() agar program dapat menangani input yang habis secara aman. Hasil perbaikan ini kemudian diperiksa kembali dengan menjalankan program langsung di terminal VS Code dan menguji berbagai skenario input untuk memastikan infinite loop tidak lagi terjadi.
+**Upaya Perbaikan:** Untuk mengatasi bug total alokasi, alur penambahan kantong pada `tambahKantong()` diperbaiki dengan bantuan pengecekan ke AI agar pembuatan kantong baru dilakukan dengan memindahkan dana dari kantong sumber yang tersedia, sementara perilaku alokasi ulang (menu 6) yang menimpa kantong tambahan diputuskan untuk tetap dicatat sebagai batasan ("mulai bulan baru"). Setelah perbaikan diterapkan, skenario yang sama diuji ulang (pemasukan 2.000.000, kos 500.000, dan kantong KK diambil dari TAB sebesar 30.000) untuk memastikan total alokasi kembali konsisten di Rp2.000.000 serta dicek kembali setelah memilih menu 6. Sementara itu, untuk kendala *Execution timed out* saat pengujian, pelaksanaan pengujian dipindahkan dari OneCompiler ke terminal lokal VS Code dan dijalankan satu per satu secara manual dengan mencocokkan hasil aktual terhadap hasil yang diharapkan di `pengujian.md`.

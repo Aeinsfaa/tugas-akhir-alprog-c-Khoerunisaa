@@ -1,4 +1,4 @@
- # Usulan Masalah: KosPocket | Sistem Alokasi Otomatis & Manajemen Keuangan Mahasiswa
+# Usulan Masalah: KosPocket | Sistem Alokasi Otomatis & Manajemen Keuangan Mahasiswa
 
 ## 1. Konteks dan Pengguna
 Program ini ditujukan bagi mahasiswa kos (terutama perantau) yang menerima uang saku atau kiriman bulanan sekaligus dan harus mengelola seluruh kebutuhan hidup serta perkuliahan secara mandiri selama satu bulan.
@@ -20,7 +20,7 @@ KosPocket adalah program terminal berbahasa C untuk *auto-budgeting*. Pengguna m
 ## 5. Batasan
 - Berjalan di terminal tanpa antarmuka grafis, data hanya di memori (tanpa penyimpanan file).
 - Alokasi ulang menimpa seluruh kantong, termasuk kantong tambahan dan pengeluaran yang sudah dicatat.
-- Kantong tambahan dibuat dengan memindahkan dana dari kantong yang ada, bukan otomatis di set dari sistem lagi.
+- Kantong tambahan dibuat dengan memindahkan dana dari kantong yang ada, tidak dibagi otomatis oleh sistem.
 - Persentase pembagian tetap (tidak bisa diubah pengguna), kecuali otomatis saat Mode Hemat.
 - Tidak ada fitur edit/hapus transaksi.
 - Hanya mensimulasikan satu bulan, tanpa riwayat transaksi, pemasukan harian, rekap per pekan, atau evaluasi bulanan.
