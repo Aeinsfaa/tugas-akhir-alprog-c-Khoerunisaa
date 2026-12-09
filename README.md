@@ -7,7 +7,7 @@
 **Mata kuliah:** Algoritma dan Pemrograman C, Tugas Akhir Individu
 
 ## Video Presentasi
-<<tempel link video (YouTube unlisted / Google Drive) di sini>>
+[Link Drive Video Presentasi](https://drive.google.com/file/d/1lXyFDwmlySK_4y2pLCym0P0AVxL1-IIy/view?usp=sharing)
 
 ## Ringkasan
 - **Masalah:** Mahasiswa kos menerima uang bulanan sekaligus. Dana kebutuhan pokok tercampur dengan jajan dan kebutuhan kuliah, sehingga uang habis sebelum akhir bulan, dan pencatatan di HP sering tidak konsisten.
